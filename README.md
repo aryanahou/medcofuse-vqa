@@ -39,7 +39,7 @@ Test-set accuracy of the model inside the app:
 | `MedCoFuse-VQA/server.py` | The web server. |
 | `MedCoFuse-VQA/medvqa/` | The inference engine (`engine.py`), the network (`model.py`), shared helpers (`common.py`), the model downloader (`hub.py`), and a fake engine for working on the interface (`mock.py`). |
 | `MedCoFuse-VQA/static/` | The web page: `index.html`, `app.css`, `app.js`. |
-| `MedCoFuse-VQA/models/v7_1/` | The trained model (2 GB): the weights (`weights/*.safetensors`), the answer list, the tokenizer, and the sample cases. |
+| `MedCoFuse-VQA/models/v7_1/` | The trained model: the answer list, the tokenizer, the sample cases and, once you add them (Setup, step 2), the weights in `weights/*.safetensors` (2 GB, not in the GitHub repository). |
 | `MedCoFuse-VQA/tools/` | The scripts that build, check, and package the model bundle: `build_bundle.py`, `find_demo_cases.py`, `make_portable.py`, `package_app.py`, `publish.py`, and the tests `selftest.py`, `test_hub.py`, `test_v7.py`. |
 | `notebooks/` | The Colab notebooks that I used to build and train the various models that I went through (`MedCoFuse_VQA*.ipynb`, v1 to v7.1) and the one that builds this app (`MedCoFuse_App_v7_1.ipynb`). They are saved without outputs; the results are in this README and in `DESIGN.md`. |
 
@@ -53,29 +53,62 @@ Test-set accuracy of the model inside the app:
   numpy and pydicom. The timm and transformers versions are pinned to the ones the model was trained with.
 - About 3 GB of free memory (RAM) and 4 GB of free disk space.
 - A web browser (Chrome, Edge, Firefox or Safari).
-- The model weights in `MedCoFuse-VQA/models/v7_1/weights/` (five `.safetensors` files, 370–430 MB each). If your
-  copy of this folder came without them, download the complete app, `MedCoFuse-VQA_v7_1_app.zip` (2.1 GB), from **<PASTE THE GOOGLE DRIVE LINK TO MedCoFuse-VQA_v7_1_app.zip HERE>**
-  and use the `MedCoFuse-VQA` folder inside it instead.
+- **The model weights** (five `.safetensors` files, 2.05 GB in total), which must end up in
+  `MedCoFuse-VQA/models/v7_1/weights/`. They are too large for GitHub, so they are not in this repository: they are
+  in this Google Drive folder:
+  **https://drive.google.com/drive/folders/1gv06frHHvQ-p5VgfFru8JVB6Ie2pq8Ss?usp=sharing**.
+  Setup, step 2, shows how to put them in place.
 
 It was tested on Windows 11. The Mac and Linux launcher (`start.sh`) does the same steps. Retraining the model is
 not needed to test the app; retraining needs Google Colab with a T4 GPU and Google Drive (see "Retraining the model" below).
 
 ## Setup
 
-The first start (see Running) installs
-the libraries itself. Only if you downloaded the zip:
+There is nothing to compile and no database. You need the code (step 1) and the model weights (step 2); the first
+start (see Running) installs the Python libraries by itself.
 
-- Windows: right-click `MedCoFuse-VQA_v7_1_app.zip`, choose *Extract All…*, then *Extract*.
-- Mac: double-click the zip.
-- Linux or cs50.dev: in the folder that holds the zip, type
+### 1. Get the code
 
-  ```
-  unzip MedCoFuse-VQA_v7_1_app.zip
-  ```
+In a terminal (on Windows: PowerShell or Terminal), type
 
-Either way you end up with a `MedCoFuse-VQA` folder that contains `server.py` and `models/v7_1/bundle.json`.
+```
+git clone https://github.com/aryanahou/medcofuse-vqa.git
+cd medcofuse-vqa
+```
 
-**Optional** (if you'd rather use your own virtual environment). From
+Without Git: on https://github.com/aryanahou/medcofuse-vqa click **Code → Download ZIP**, unzip it, and open the
+unzipped folder (`medcofuse-vqa-main`) in a terminal. All the commands below are typed from this folder, the one
+that holds `README.md`.
+
+### 2. Get the model weights (2.05 GB)
+
+The five weight files must go into `MedCoFuse-VQA/models/v7_1/weights/`. This folder is not in the repository, so
+the commands below create it. 
+
+Open the Drive folder
+(https://drive.google.com/drive/folders/1gv06frHHvQ-p5VgfFru8JVB6Ie2pq8Ss?usp=sharing) and click **Download all**.
+Google Drive zips the files; this can take a minute and may produce two zip files. Choose *Download anyway* if Drive
+warns that it can't scan large files for viruses. Unzip what you downloaded, create the folder
+`MedCoFuse-VQA/models/v7_1/weights` if it doesn't exist, and move the five `.safetensors` files into it. Move the
+files themselves into the folder.
+
+**Check the result.** `MedCoFuse-VQA/models/v7_1/weights/` must contain exactly these five files, with these sizes
+(`ls -l` on Mac/Linux, `dir` on Windows, or File Explorer's *Properties*):
+
+| File | Size (bytes) |
+|---|---|
+| `convnext_small_bda11463_epoch10.safetensors` | 433,796,306 |
+| `convnext_small_bda11463_epoch12.safetensors` | 433,796,306 |
+| `rad_standard_convnext_small_cc83647f_epoch18.safetensors` | 434,042,194 |
+| `rad_standard_tf_efficientnetv2_s_932b1137_epoch18.safetensors` | 374,196,338 |
+| `tf_efficientnetv2_s_92eff31f_epoch11.safetensors` | 373,950,450 |
+
+A file that is only a few KB is a Google error page rather than the weights (Drive limits how often a file can be
+downloaded per day): delete it and try again.
+
+### 3. Optional: your own virtual environment
+
+Skip this if you start the app with the launchers (Running). If you'd rather manage the libraries yourself, from
 this folder:
 
 ```
@@ -133,11 +166,10 @@ PyTorch or model needed.
 ## Using
 
 1. **Open a sample case.** In the left column, click on any of the demo cases. The image appears in the
-   viewer, and the *Image type* switches to the type it belongs to. Cases marked unseen are test images with no copy in the training data. Cases labelled in amber, such as *PathVQA case 4*, are test images that also
-   appear in the training set.
-2. **Ask a verified question.** Under the question box, click any of the suggested questions that came from the benchmark's test set; the grey pill on the right is the reference answer.
-   After a few seconds the answer panel shows its answer with a confidence ring. The answer card has a green edge
-   when the answer matches the reference and a red one when it doesn't.
+   viewer, and the *Image type* switches to the type it belongs to. The cases are named by benchmark (for example *SLAKE example 4*, *PathVQA example 2*) and come from each benchmark's test set.
+2. **Ask a verified question.** Under the question box, click any of the suggested questions that came from the benchmark's test set.
+   After a few seconds the answer panel shows its answer with a confidence ring. The app doesn't show the benchmark's
+   reference answers; `MedCoFuse-VQA/models/v7_1/SAMPLES.md` lists them for the original sample cases.
 3. **Read how the answer was formed.** Below the answer:
    - *Yes or no* / *Most likely answers*: the probabilities of the alternatives.
    - *How the answer was formed*: each of the two networks' own answer, confidence and ensemble weight; whether the
@@ -195,8 +227,9 @@ beat v3) are included for completeness. `DESIGN.md` explains how the versions re
 - **"Could not install PyTorch", or the first start stops.** Check the internet connection and start again. To start
   the installation over, delete the library folder listed under Configuration.
 - **The browser did not open.** Open the address printed in the terminal (for example `http://127.0.0.1:8000/`).
-- **"No model bundle found", or an error about a missing `.safetensors` file.** The weights are missing: see the last
-  point under Requirements.
+- **"No model bundle found", or an error about a missing `.safetensors` file.** The weights are missing or in the wrong
+  place: follow Setup, step 2, and check that the five files are directly inside `MedCoFuse-VQA/models/v7_1/weights/`
+  with the listed sizes.
 - **The first answer about an image takes a few seconds.** It runs both image networks once; later questions about
   the same image reuse their output and are fast.
 - **"The server is busy".** More than eight questions were waiting. Try again in a moment.

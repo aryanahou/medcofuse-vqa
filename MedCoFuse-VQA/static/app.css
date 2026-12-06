@@ -157,7 +157,6 @@ select:disabled { opacity: .65; cursor: default; }
 .sample img { width: 50px; height: 50px; object-fit: cover; border-radius: 7px; background: #000; display: block; box-shadow: 0 0 0 1px rgba(16, 24, 40, .08); }
 .sample-title { font-weight: 600; font-size: 13px; line-height: 1.25; }
 .sample-sub { color: var(--ink-3); font-size: 12px; }
-.sample.overlap .sample-sub { color: var(--warn); }
 .sample-empty { color: var(--ink-3); font-size: 12.5px; border: 1px dashed var(--line-strong); border-radius: var(--radius); padding: 12px; margin-top: 8px; }
 
 /* ---------- viewer ---------- */
@@ -292,6 +291,14 @@ body.dragging .drop-veil { display: flex; }
 .tag { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--surface-3); color: var(--ink-2); border: 1px solid var(--line); }
 .tag.ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-line); }
 .tag.bad { background: var(--bad-soft); color: var(--bad); border-color: var(--bad-line); }
+.ref-line { margin: 10px 0 2px; padding: 7px 10px; border-radius: var(--radius); font-size: 13px; color: var(--ink-2);
+  background: var(--surface-2); border: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; }
+.ref-line b { color: var(--ink); }
+.ref-line .ref-mark { margin-left: auto; font-size: 12px; font-weight: 600; }
+.ref-line.ok { background: var(--ok-soft); border-color: var(--ok-line); }
+.ref-line.ok .ref-mark { color: var(--ok); }
+.ref-line.bad { background: var(--bad-soft); border-color: var(--bad-line); }
+.ref-line.bad .ref-mark { color: var(--bad); }
 .tag.time { border: 0; background: none; color: var(--ink-3); padding: 2px 0; }
 .sub { font-size: 11.5px; font-weight: 700; color: var(--ink-2); margin: 18px 0 9px; letter-spacing: .5px; text-transform: uppercase; }
 

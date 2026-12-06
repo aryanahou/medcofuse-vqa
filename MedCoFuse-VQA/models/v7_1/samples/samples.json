@@ -7,7 +7,7 @@
    "file": "slake-1.jpg",
    "dataset": "slake",
    "source": "SLAKE test set",
-   "title": "SLAKE case 1",
+   "title": "SLAKE example 1",
    "meta": {
     "modality": "CT",
     "location": "Abdomen",
@@ -79,15 +79,14 @@
       "n": 4
      }
     }
-   ],
-   "subtitle": "4 verified questions"
+   ]
   },
   {
    "id": "slake-2",
    "file": "slake-2.jpg",
    "dataset": "slake",
    "source": "SLAKE test set",
-   "title": "SLAKE case 2",
+   "title": "SLAKE example 2",
    "meta": {
     "modality": "X-Ray",
     "location": "Lung",
@@ -159,15 +158,14 @@
       "n": 4
      }
     }
-   ],
-   "subtitle": "4 verified questions"
+   ]
   },
   {
    "id": "slake-3",
    "file": "slake-3.jpg",
    "dataset": "slake",
    "source": "SLAKE test set",
-   "title": "SLAKE case 3",
+   "title": "SLAKE example 3",
    "meta": {
     "modality": "CT",
     "location": "Brain_Face",
@@ -239,16 +237,14 @@
       "n": 4
      }
     }
-   ],
-   "subtitle": "Near-copy of a training image \u00b7 4 questions",
-   "training_overlap": "near-copy"
+   ]
   },
   {
    "id": "slake-4",
    "file": "slake-4.jpg",
    "dataset": "slake",
    "source": "SLAKE test set",
-   "title": "SLAKE case 4",
+   "title": "SLAKE example 4",
    "meta": {
     "modality": "CT",
     "location": "Abdomen",
@@ -320,16 +316,14 @@
       "n": 4
      }
     }
-   ],
-   "subtitle": "Near-copy of a training image \u00b7 4 questions",
-   "training_overlap": "near-copy"
+   ]
   },
   {
    "id": "slake-5",
    "file": "slake-5.jpg",
    "dataset": "slake",
    "source": "SLAKE test set",
-   "title": "SLAKE case 5",
+   "title": "SLAKE example 5",
    "meta": {
     "modality": "X-Ray",
     "location": "Lung",
@@ -401,96 +395,14 @@
       "n": 4
      }
     }
-   ],
-   "subtitle": "4 verified questions"
-  },
-  {
-   "id": "slake-6",
-   "file": "slake-6.jpg",
-   "dataset": "slake",
-   "source": "SLAKE test set",
-   "title": "SLAKE case 6",
-   "meta": {
-    "modality": "MRI",
-    "location": "Brain_Tissue",
-    "img_name": "xmlab498/source.jpg"
-   },
-   "md5": "948b2eb74aaef59d80ffd43fe675b02f",
-   "questions": [
-    {
-     "question": "what diseases are included in the picture?",
-     "answer": "brain edema, brain enhancing tumor, brain non-enhancing tumor",
-     "predicted": "brain edema, brain enhancing tumor, brain non-enhancing tumor",
-     "confidence": 0.9133,
-     "kind": "open",
-     "category": "abnormality",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9133,
-      "p_other": 0.1289,
-      "delta": 0.7845,
-      "changed": 3,
-      "n": 4
-     }
-    },
-    {
-     "question": "which organ system is imaged?",
-     "answer": "head",
-     "predicted": "head",
-     "confidence": 0.9725,
-     "kind": "open",
-     "category": "organ",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9725,
-      "p_other": 0.243,
-      "delta": 0.7296,
-      "changed": 3,
-      "n": 4
-     }
-    },
-    {
-     "question": "is this a ct scan?",
-     "answer": "no",
-     "predicted": "no",
-     "confidence": 0.9836,
-     "kind": "closed",
-     "category": "modality",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9836,
-      "p_other": 0.2685,
-      "delta": 0.7151,
-      "changed": 3,
-      "n": 4
-     }
-    },
-    {
-     "question": "what kind of symptoms will the disease on the left lobe of brain in the picture bring to the patient?",
-     "answer": "visual impairment, vomiting, tinnitus, increased intracranial pressure",
-     "predicted": "visual impairment, vomiting, tinnitus, increased intracranial pressure",
-     "confidence": 0.9008,
-     "kind": "open",
-     "category": "position",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9008,
-      "p_other": 0.2747,
-      "delta": 0.6261,
-      "changed": 1,
-      "n": 4
-     }
-    }
-   ],
-   "subtitle": "Another slice of a training scan \u00b7 4 questions",
-   "training_overlap": "same scan"
+   ]
   },
   {
    "id": "vqarad-1",
    "file": "vqarad-1.jpg",
    "dataset": "vqarad",
    "source": "VQA-RAD test set",
-   "title": "VQA-RAD case 1",
+   "title": "VQA-RAD example 1",
    "meta": {},
    "md5": "ad3fe7166b2577d47ff503f932a71ccc",
    "questions": [
@@ -558,75 +470,14 @@
       "n": 4
      }
     }
-   ],
-   "subtitle": "4 verified questions"
-  },
-  {
-   "id": "vqarad-2",
-   "file": "vqarad-2.jpg",
-   "dataset": "vqarad",
-   "source": "VQA-RAD test set",
-   "title": "VQA-RAD case 2",
-   "meta": {},
-   "md5": "542479d5e24c81d12cc81e82d8f488e3",
-   "questions": [
-    {
-     "question": "which sign do you see in the aortopulmonary window in this image?",
-     "answer": "middle mogul",
-     "predicted": "middle mogul",
-     "confidence": 0.9683,
-     "kind": "open",
-     "category": "other",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9683,
-      "p_other": 0.2118,
-      "delta": 0.7565,
-      "changed": 2,
-      "n": 4
-     }
-    },
-    {
-     "question": "what characteristic finding do you see in the aortopulmonary window?",
-     "answer": "middle mogul",
-     "predicted": "middle mogul",
-     "confidence": 0.9765,
-     "kind": "open",
-     "category": "other",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9765,
-      "p_other": 0.2797,
-      "delta": 0.6968,
-      "changed": 2,
-      "n": 4
-     }
-    },
-    {
-     "question": "how would you describe the aortopulmonary window?",
-     "answer": "middle mogul",
-     "predicted": "middle mogul",
-     "confidence": 0.9799,
-     "kind": "open",
-     "category": "other",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9799,
-      "p_other": 0.3321,
-      "delta": 0.6478,
-      "changed": 2,
-      "n": 4
-     }
-    }
-   ],
-   "subtitle": "3 verified questions"
+   ]
   },
   {
    "id": "vqarad-3",
    "file": "vqarad-3.jpg",
    "dataset": "vqarad",
    "source": "VQA-RAD test set",
-   "title": "VQA-RAD case 3",
+   "title": "VQA-RAD example 2",
    "meta": {},
    "md5": "0df787bc0282a37dd1d19c587f26f039",
    "questions": [
@@ -694,75 +545,14 @@
       "n": 4
      }
     }
-   ],
-   "subtitle": "4 verified questions"
-  },
-  {
-   "id": "vqarad-4",
-   "file": "vqarad-4.jpg",
-   "dataset": "vqarad",
-   "source": "VQA-RAD test set",
-   "title": "VQA-RAD case 4",
-   "meta": {},
-   "md5": "6a4dff7bac60a5a68934e1da4954064d",
-   "questions": [
-    {
-     "question": "what abnormality is present?",
-     "answer": "bleeding in the right posteroinferior cerebellum",
-     "predicted": "bleeding in the right posteroinferior cerebellum",
-     "confidence": 0.9823,
-     "kind": "open",
-     "category": "abnormality",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9823,
-      "p_other": 0.001,
-      "delta": 0.9812,
-      "changed": 4,
-      "n": 4
-     }
-    },
-    {
-     "question": "where is the abnormality?",
-     "answer": "right posteroinferior cerebellum",
-     "predicted": "right posteroinferior cerebellum",
-     "confidence": 0.9792,
-     "kind": "open",
-     "category": "position",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9792,
-      "p_other": 0.0003,
-      "delta": 0.9789,
-      "changed": 4,
-      "n": 4
-     }
-    },
-    {
-     "question": "is this a ct of the abdomen?",
-     "answer": "no",
-     "predicted": "no",
-     "confidence": 0.9113,
-     "kind": "closed",
-     "category": "modality",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9113,
-      "p_other": 0.5081,
-      "delta": 0.4032,
-      "changed": 2,
-      "n": 4
-     }
-    }
-   ],
-   "subtitle": "3 verified questions"
+   ]
   },
   {
    "id": "pathvqa-1",
    "file": "pathvqa-1.jpg",
    "dataset": "pathvqa",
    "source": "PathVQA test set",
-   "title": "PathVQA case 1",
+   "title": "PathVQA example 1",
    "meta": {},
    "md5": "31881568574d9eec0fa6a4dc3647f018",
    "questions": [
@@ -814,15 +604,14 @@
       "n": 4
      }
     }
-   ],
-   "subtitle": "3 verified questions"
+   ]
   },
   {
    "id": "pathvqa-2",
    "file": "pathvqa-2.jpg",
    "dataset": "pathvqa",
    "source": "PathVQA test set",
-   "title": "PathVQA case 2",
+   "title": "PathVQA example 2",
    "meta": {},
    "md5": "c2b6aa625ca19970e1e13c87dab8ee72",
    "questions": [
@@ -890,15 +679,14 @@
       "n": 4
      }
     }
-   ],
-   "subtitle": "4 verified questions"
+   ]
   },
   {
    "id": "pathvqa-3",
    "file": "pathvqa-3.jpg",
    "dataset": "pathvqa",
    "source": "PathVQA test set",
-   "title": "PathVQA case 3",
+   "title": "PathVQA example 3",
    "meta": {},
    "md5": "edab8bf798db7639ef2dca63e29b0ba5",
    "questions": [
@@ -966,16 +754,14 @@
       "n": 4
      }
     }
-   ],
-   "subtitle": "Near-copy of a training image \u00b7 4 questions",
-   "training_overlap": "near-copy"
+   ]
   },
   {
    "id": "pathvqa-4",
    "file": "pathvqa-4.jpg",
    "dataset": "pathvqa",
    "source": "PathVQA test set",
-   "title": "PathVQA case 4",
+   "title": "PathVQA example 4",
    "meta": {},
    "md5": "6531d845fb0a2b3a9a400ff45cad844f",
    "questions": [
@@ -1027,789 +813,77 @@
       "n": 4
      }
     }
-   ],
-   "subtitle": "Near-copy of a training image \u00b7 3 questions",
-   "training_overlap": "near-copy"
+   ]
   },
   {
-   "id": "pathvqa-5",
-   "file": "pathvqa-5.jpg",
-   "dataset": "pathvqa",
-   "source": "PathVQA test set",
-   "title": "PathVQA case 5",
+   "id": "vqarad-5",
+   "file": "vqarad-5.jpg",
+   "dataset": "vqarad",
+   "source": "VQA-RAD test set",
+   "title": "VQA-RAD example 3",
    "meta": {},
-   "md5": "d25f7461005613864c4741fdbd4b9c19",
+   "md5": "89d80a176ad0d45c26abda77589b1026",
    "questions": [
     {
-     "question": "what is present?",
-     "answer": "respiratory",
-     "predicted": "respiratory",
-     "confidence": 0.8805,
-     "kind": "open",
-     "category": "finding",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.8805,
-      "p_other": 0.4574,
-      "delta": 0.423,
-      "changed": 2,
-      "n": 4
-     }
-    },
-    {
-     "question": "where is this?",
-     "answer": "lung",
-     "predicted": "lung",
-     "confidence": 0.8745,
-     "kind": "open",
-     "category": "position",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.8745,
-      "p_other": 0.4929,
-      "delta": 0.3816,
-      "changed": 2,
-      "n": 4
-     }
-    },
-    {
-     "question": "how many antitrypsin was talc used to sclerose emphysematous lung, alpha-deficiency?",
-     "answer": "1",
-     "predicted": "1",
-     "confidence": 0.9587,
-     "kind": "open",
-     "category": "count",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9587,
-      "p_other": 0.853,
-      "delta": 0.1056,
-      "changed": 0,
-      "n": 4
-     }
-    }
-   ],
-   "subtitle": "Near-copy of a training image \u00b7 3 questions",
-   "training_overlap": "near-copy"
-  },
-  {
-   "id": "demo-slake-1",
-   "file": "demo-slake-1.jpg",
-   "dataset": "slake",
-   "source": "SLAKE test set, not in training",
-   "title": "SLAKE unseen case 1",
-   "subtitle": "Diagnosis \u00b7 CT \u00b7 Abdomen \u00b7 4 questions",
-   "meta": {
-    "modality": "CT",
-    "location": "Abdomen",
-    "img_name": "xmlab103/source.jpg",
-    "nearest_training_cos": 0.868,
-    "nearest_training_ncc": 0.734
-   },
-   "md5": "cccef3ced26fb3717409b5f5218e5bdf",
-   "questions": [
-    {
-     "question": "What diseases are included in the picture?",
-     "answer": "Lung Cancer",
-     "predicted": "lung cancer",
-     "confidence": 0.8328,
-     "kind": "open",
-     "category": "diagnosis",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.8328,
-      "p_other": 0.0046,
-      "delta": 0.8282,
-      "changed": 4,
-      "n": 4
-     }
-    },
-    {
-     "question": "Is the lung healthy?",
-     "answer": "No",
-     "predicted": "no",
-     "confidence": 0.8431,
-     "kind": "closed",
-     "category": "diagnosis",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.8431,
-      "p_other": 0.4516,
-      "delta": 0.3914,
-      "changed": 2,
-      "n": 4
-     }
-    },
-    {
-     "question": "What modality is used to take this image?",
-     "answer": "CT",
-     "predicted": "ct",
-     "confidence": 0.9688,
+     "question": "where is the location of the mass?",
+     "answer": "anterior mediastinum",
+     "predicted": "anterior mediastinum",
+     "confidence": 0.9881,
      "kind": "open",
      "category": "other",
      "exact_match": true,
      "reliance": {
-      "p_image": 0.9688,
-      "p_other": 0.7272,
-      "delta": 0.2416,
-      "changed": 1,
-      "n": 4
-     }
-    },
-    {
-     "question": "What is the largest organ in the picture?",
-     "answer": "Lung",
-     "predicted": "lung",
-     "confidence": 0.9636,
-     "kind": "open",
-     "category": "other",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9636,
-      "p_other": 0.4109,
-      "delta": 0.5527,
-      "changed": 2,
-      "n": 4
-     }
-    }
-   ],
-   "demo": true
-  },
-  {
-   "id": "demo-slake-2",
-   "file": "demo-slake-2.jpg",
-   "dataset": "slake",
-   "source": "SLAKE test set, not in training",
-   "title": "SLAKE unseen case 2",
-   "subtitle": "Diagnosis \u00b7 MRI \u00b7 Brain Tissue \u00b7 4 questions",
-   "meta": {
-    "modality": "MRI",
-    "location": "Brain_Tissue",
-    "img_name": "xmlab508/source.jpg",
-    "nearest_training_cos": 0.728,
-    "nearest_training_ncc": 0.896
-   },
-   "md5": "26d65939b6b4078b12fa3a6433fa48a4",
-   "questions": [
-    {
-     "question": "What diseases are included in the picture?",
-     "answer": "Brain Edema, Brain Enhancing Tumor, Brain Non-enhancing Tumor",
-     "predicted": "brain edema, brain enhancing tumor, brain non-enhancing tumor",
-     "confidence": 0.9474,
-     "kind": "open",
-     "category": "diagnosis",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9474,
-      "p_other": 0.1288,
-      "delta": 0.8186,
-      "changed": 3,
-      "n": 4
-     }
-    },
-    {
-     "question": "What type of MRI is shown in this image?",
-     "answer": "T1",
-     "predicted": "t1",
-     "confidence": 0.9769,
-     "kind": "open",
-     "category": "other",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9769,
-      "p_other": 0.4244,
-      "delta": 0.5526,
-      "changed": 1,
-      "n": 4
-     }
-    },
-    {
-     "question": "In what plane is this image scanned?",
-     "answer": "Transverse Plane",
-     "predicted": "transverse plane",
-     "confidence": 0.9715,
-     "kind": "open",
-     "category": "other",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9715,
-      "p_other": 0.732,
-      "delta": 0.2395,
-      "changed": 1,
-      "n": 4
-     }
-    },
-    {
-     "question": "How was this image taken?",
-     "answer": "MRI",
-     "predicted": "mri",
-     "confidence": 0.9669,
-     "kind": "open",
-     "category": "other",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9669,
-      "p_other": 0.0001,
-      "delta": 0.9669,
-      "changed": 4,
-      "n": 4
-     }
-    }
-   ],
-   "demo": true
-  },
-  {
-   "id": "demo-slake-3",
-   "file": "demo-slake-3.jpg",
-   "dataset": "slake",
-   "source": "SLAKE test set, not in training",
-   "title": "SLAKE unseen case 3",
-   "subtitle": "Diagnosis \u00b7 X-Ray \u00b7 Lung \u00b7 4 questions",
-   "meta": {
-    "modality": "X-Ray",
-    "location": "Lung",
-    "img_name": "xmlab357/source.jpg",
-    "nearest_training_cos": 0.818,
-    "nearest_training_ncc": 0.879
-   },
-   "md5": "b57c498697aafee544cc54bf5b975efe",
-   "questions": [
-    {
-     "question": "Can pneumothorax be observed on the lower left lung in this picture?",
-     "answer": "Yes",
-     "predicted": "yes",
-     "confidence": 0.6997,
-     "kind": "closed",
-     "category": "diagnosis",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.6997,
-      "p_other": 0.3473,
-      "delta": 0.3524,
-      "changed": 3,
-      "n": 4
-     }
-    },
-    {
-     "question": "Is the lung healthy?",
-     "answer": "No",
-     "predicted": "no",
-     "confidence": 0.9848,
-     "kind": "closed",
-     "category": "diagnosis",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9848,
-      "p_other": 0.4516,
-      "delta": 0.5331,
-      "changed": 2,
-      "n": 4
-     }
-    },
-    {
-     "question": "Are there abnormalities in this image?",
-     "answer": "Yes",
-     "predicted": "yes",
-     "confidence": 0.979,
-     "kind": "closed",
-     "category": "diagnosis",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.979,
-      "p_other": 0.5984,
-      "delta": 0.3806,
-      "changed": 2,
-      "n": 4
-     }
-    },
-    {
-     "question": "What scanning plane does this image belong to?",
-     "answer": "Coronal Plane",
-     "predicted": "coronal plane",
-     "confidence": 0.9763,
-     "kind": "open",
-     "category": "other",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9763,
-      "p_other": 0.2382,
-      "delta": 0.7381,
+      "p_image": 0.9881,
+      "p_other": 0.2087,
+      "delta": 0.7794,
       "changed": 3,
       "n": 4
      }
     }
-   ],
-   "demo": true
+   ]
   },
   {
-   "id": "demo-slake-4",
-   "file": "demo-slake-4.jpg",
-   "dataset": "slake",
-   "source": "SLAKE test set, not in training",
-   "title": "SLAKE unseen case 4",
-   "subtitle": "Diagnosis \u00b7 MRI \u00b7 Brain Tissue \u00b7 4 questions",
-   "meta": {
-    "modality": "MRI",
-    "location": "Brain_Tissue",
-    "img_name": "xmlab506/source.jpg",
-    "nearest_training_cos": 0.713,
-    "nearest_training_ncc": 0.835
-   },
-   "md5": "bbe95ad755c382e64dbd052c6ac94752",
+   "id": "vqarad-6",
+   "file": "vqarad-6.jpg",
+   "dataset": "vqarad",
+   "source": "VQA-RAD test set",
+   "title": "VQA-RAD example 4",
+   "meta": {},
+   "md5": "6196d035dfdb8e56395ba3b34a0bc419",
    "questions": [
     {
-     "question": "Does the patient have brain tumor?",
-     "answer": "Yes",
-     "predicted": "yes",
-     "confidence": 0.9918,
-     "kind": "closed",
-     "category": "diagnosis",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9918,
-      "p_other": 0.4924,
-      "delta": 0.4994,
-      "changed": 2,
-      "n": 4
-     }
-    },
-    {
-     "question": "In what plane is this image scanned?",
-     "answer": "Transverse Plane",
-     "predicted": "transverse plane",
-     "confidence": 0.9694,
-     "kind": "open",
-     "category": "other",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9694,
-      "p_other": 0.732,
-      "delta": 0.2375,
-      "changed": 1,
-      "n": 4
-     }
-    },
-    {
-     "question": "Which part of the human body is the organ located in the image?",
-     "answer": "Head",
-     "predicted": "head",
-     "confidence": 0.961,
-     "kind": "open",
-     "category": "other",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.961,
-      "p_other": 0.2423,
-      "delta": 0.7187,
-      "changed": 3,
-      "n": 4
-     }
-    },
-    {
-     "question": "What is the main cause of the disease on the left lobe of brain in this picture?",
-     "answer": "Brain embryonic tissue dysplasia, genetic factors, chemical factors",
-     "predicted": "brain embryonic tissue dysplasia, genetic factors, chemical factors",
-     "confidence": 0.8883,
-     "kind": "open",
-     "category": "other",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.8883,
-      "p_other": 0.2924,
-      "delta": 0.5959,
-      "changed": 1,
-      "n": 4
-     }
-    }
-   ],
-   "demo": true
-  },
-  {
-   "id": "demo-slake-5",
-   "file": "demo-slake-5.jpg",
-   "dataset": "slake",
-   "source": "SLAKE test set, not in training",
-   "title": "SLAKE unseen case 5",
-   "subtitle": "Diagnosis \u00b7 X-Ray \u00b7 Lung \u00b7 4 questions",
-   "meta": {
-    "modality": "X-Ray",
-    "location": "Lung",
-    "img_name": "xmlab320/source.jpg",
-    "nearest_training_cos": 0.831,
-    "nearest_training_ncc": 0.955
-   },
-   "md5": "111da49878f2f99a4e6999d4474232fa",
-   "questions": [
-    {
-     "question": "Can cardiomegaly be observed on the heart in this picture?",
-     "answer": "Yes",
-     "predicted": "yes",
-     "confidence": 0.9391,
-     "kind": "closed",
-     "category": "diagnosis",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9391,
-      "p_other": 0.1699,
-      "delta": 0.7692,
-      "changed": 4,
-      "n": 4
-     }
-    },
-    {
-     "question": "Where is the cardiomegaly in this image?",
-     "answer": "Heart",
-     "predicted": "heart",
-     "confidence": 0.9428,
-     "kind": "open",
-     "category": "diagnosis",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9428,
-      "p_other": 0.4305,
-      "delta": 0.5123,
-      "changed": 2,
-      "n": 4
-     }
-    },
-    {
-     "question": "What modality is shown in this image?",
-     "answer": "X-Ray",
-     "predicted": "x-ray",
-     "confidence": 0.97,
-     "kind": "open",
-     "category": "other",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.97,
-      "p_other": 0.2422,
-      "delta": 0.7278,
-      "changed": 3,
-      "n": 4
-     }
-    },
-    {
-     "question": "What is the function of the main organ in this picture?",
-     "answer": "Breathe",
-     "predicted": "breathe",
-     "confidence": 0.968,
-     "kind": "open",
-     "category": "other",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.968,
-      "p_other": 0.5233,
-      "delta": 0.4446,
-      "changed": 1,
-      "n": 4
-     }
-    }
-   ],
-   "demo": true
-  },
-  {
-   "id": "demo-pathvqa-1",
-   "file": "demo-pathvqa-1.jpg",
-   "dataset": "pathvqa",
-   "source": "PathVQA test set, not in training",
-   "title": "PathVQA unseen case 1",
-   "subtitle": "Diagnosis \u00b7 unseen image \u00b7 4 questions",
-   "meta": {
-    "nearest_training_cos": 0.576,
-    "nearest_training_ncc": 0.687
-   },
-   "md5": "29dbffdca00a400b4623fb058d38de3b",
-   "questions": [
-    {
-     "question": "is hemorrhagic corpus luteum present?",
-     "answer": "yes",
-     "predicted": "yes",
-     "confidence": 0.8905,
-     "kind": "closed",
-     "category": "diagnosis",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.8905,
-      "p_other": 0.2209,
-      "delta": 0.6696,
-      "changed": 3,
-      "n": 4
-     }
-    },
-    {
-     "question": "where does this belong to?",
-     "answer": "female reproductive system",
-     "predicted": "female reproductive system",
-     "confidence": 0.9693,
-     "kind": "open",
-     "category": "other",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9693,
-      "p_other": 0.0035,
-      "delta": 0.9658,
-      "changed": 4,
-      "n": 4
-     }
-    },
-    {
-     "question": "is female reproductive present?",
-     "answer": "yes",
-     "predicted": "yes",
-     "confidence": 0.9895,
-     "kind": "closed",
-     "category": "other",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9895,
-      "p_other": 0.7407,
-      "delta": 0.2488,
-      "changed": 0,
-      "n": 4
-     }
-    },
-    {
-     "question": "is heart present?",
+     "question": "are the borders of the mass well-defined?",
      "answer": "no",
      "predicted": "no",
-     "confidence": 0.9821,
+     "confidence": 0.972,
      "kind": "closed",
      "category": "other",
      "exact_match": true,
      "reliance": {
-      "p_image": 0.9821,
-      "p_other": 0.499,
-      "delta": 0.4831,
-      "changed": 2,
-      "n": 4
-     }
-    }
-   ],
-   "demo": true
-  },
-  {
-   "id": "demo-pathvqa-2",
-   "file": "demo-pathvqa-2.jpg",
-   "dataset": "pathvqa",
-   "source": "PathVQA test set, not in training",
-   "title": "PathVQA unseen case 2",
-   "subtitle": "Diagnosis \u00b7 unseen image \u00b7 3 questions",
-   "meta": {
-    "nearest_training_cos": 0.476,
-    "nearest_training_ncc": 0.652
-   },
-   "md5": "b4b8aff3e3f20dd0ac3b9847de06eba9",
-   "questions": [
-    {
-     "question": "is mucinous cystadenocarcinoma present?",
-     "answer": "yes",
-     "predicted": "yes",
-     "confidence": 0.7015,
-     "kind": "closed",
-     "category": "diagnosis",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.7015,
-      "p_other": 0.0145,
-      "delta": 0.687,
+      "p_image": 0.972,
+      "p_other": 0.1212,
+      "delta": 0.8508,
       "changed": 4,
       "n": 4
      }
     },
     {
-     "question": "where does this belong to?",
-     "answer": "female reproductive system",
-     "predicted": "female reproductive system",
-     "confidence": 0.8385,
-     "kind": "open",
-     "category": "other",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.8385,
-      "p_other": 0.0035,
-      "delta": 0.8351,
-      "changed": 4,
-      "n": 4
-     }
-    },
-    {
-     "question": "is ovary present?",
-     "answer": "yes",
-     "predicted": "yes",
-     "confidence": 0.603,
+     "question": "are the borders of the mass well-defined and is the interior of the mass homogenous?",
+     "answer": "no",
+     "predicted": "no",
+     "confidence": 0.9657,
      "kind": "closed",
      "category": "other",
      "exact_match": true,
      "reliance": {
-      "p_image": 0.603,
-      "p_other": 0.0929,
-      "delta": 0.5101,
+      "p_image": 0.9657,
+      "p_other": 0.0829,
+      "delta": 0.8827,
       "changed": 4,
       "n": 4
      }
     }
-   ],
-   "demo": true
-  },
-  {
-   "id": "demo-pathvqa-3",
-   "file": "demo-pathvqa-3.jpg",
-   "dataset": "pathvqa",
-   "source": "PathVQA test set, not in training",
-   "title": "PathVQA unseen case 3",
-   "subtitle": "Diagnosis \u00b7 unseen image \u00b7 1 question",
-   "meta": {
-    "nearest_training_cos": 0.567,
-    "nearest_training_ncc": 0.497
-   },
-   "md5": "68bcd386e16be19d27bece9ab20541c0",
-   "questions": [
-    {
-     "question": "is metastatic malignant melanoma present?",
-     "answer": "yes",
-     "predicted": "yes",
-     "confidence": 0.798,
-     "kind": "closed",
-     "category": "diagnosis",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.798,
-      "p_other": 0.0276,
-      "delta": 0.7704,
-      "changed": 4,
-      "n": 4
-     }
-    }
-   ],
-   "demo": true
-  },
-  {
-   "id": "demo-pathvqa-4",
-   "file": "demo-pathvqa-4.jpg",
-   "dataset": "pathvqa",
-   "source": "PathVQA test set, not in training",
-   "title": "PathVQA unseen case 4",
-   "subtitle": "Diagnosis \u00b7 unseen image \u00b7 2 questions",
-   "meta": {
-    "nearest_training_cos": 0.629,
-    "nearest_training_ncc": 0.461
-   },
-   "md5": "9718dfb42adf5c4c6c04e8273356771f",
-   "questions": [
-    {
-     "question": "is carcinoma present?",
-     "answer": "yes",
-     "predicted": "yes",
-     "confidence": 0.9473,
-     "kind": "closed",
-     "category": "diagnosis",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9473,
-      "p_other": 0.0202,
-      "delta": 0.9271,
-      "changed": 4,
-      "n": 4
-     }
-    },
-    {
-     "question": "where is this?",
-     "answer": "oral",
-     "predicted": "oral",
-     "confidence": 0.9542,
-     "kind": "open",
-     "category": "other",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9542,
-      "p_other": 0.0008,
-      "delta": 0.9534,
-      "changed": 4,
-      "n": 4
-     }
-    }
-   ],
-   "demo": true
-  },
-  {
-   "id": "demo-pathvqa-5",
-   "file": "demo-pathvqa-5.jpg",
-   "dataset": "pathvqa",
-   "source": "PathVQA test set, not in training",
-   "title": "PathVQA unseen case 5",
-   "subtitle": "Diagnosis \u00b7 unseen image \u00b7 2 questions",
-   "meta": {
-    "nearest_training_cos": 0.616,
-    "nearest_training_ncc": 0.729
-   },
-   "md5": "8d4ef330f769a5cb8ba0dda0760a5cf6",
-   "questions": [
-    {
-     "question": "is metastatic carcinoma lung present?",
-     "answer": "yes",
-     "predicted": "yes",
-     "confidence": 0.7997,
-     "kind": "closed",
-     "category": "diagnosis",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.7997,
-      "p_other": 0.0193,
-      "delta": 0.7804,
-      "changed": 4,
-      "n": 4
-     }
-    },
-    {
-     "question": "where is this?",
-     "answer": "urinary",
-     "predicted": "urinary",
-     "confidence": 0.969,
-     "kind": "open",
-     "category": "other",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.969,
-      "p_other": 0.0009,
-      "delta": 0.9681,
-      "changed": 4,
-      "n": 4
-     }
-    }
-   ],
-   "demo": true
-  },
-  {
-   "id": "demo-pathvqa-6",
-   "file": "demo-pathvqa-6.jpg",
-   "dataset": "pathvqa",
-   "source": "PathVQA test set, not in training",
-   "title": "PathVQA unseen case 6",
-   "subtitle": "Diagnosis \u00b7 unseen image \u00b7 1 question",
-   "meta": {
-    "nearest_training_cos": 0.684,
-    "nearest_training_ncc": 0.506
-   },
-   "md5": "4fc7ccec88c85cc7f8ecce812507e46c",
-   "questions": [
-    {
-     "question": "is adenocarcinoma present?",
-     "answer": "yes",
-     "predicted": "yes",
-     "confidence": 0.9904,
-     "kind": "closed",
-     "category": "diagnosis",
-     "exact_match": true,
-     "reliance": {
-      "p_image": 0.9904,
-      "p_other": 0.1483,
-      "delta": 0.8422,
-      "changed": 4,
-      "n": 4
-     }
-    }
-   ],
-   "demo": true
+   ]
   }
  ]
 }

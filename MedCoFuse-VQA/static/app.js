@@ -17,7 +17,7 @@
   const S = {
     status: null, modelId: null, datasets: [], dataset: null, samples: [], sample: null,
     image: null, blob: null, blobName: null, results: [], current: null, nextId: 1,
-    overlay: "attention", source: "ensemble", opacity: 0.6, showInput: false,
+    overlay: "attention", source: "Ensemble", opacity: 0.6, showInput: false,
     busy: false, uploading: false, deepLink: parseDeepLink(), autoDetect: false, domainNote: null,
   };
 
@@ -77,7 +77,8 @@
     const f = (t - t0) / (t1 - t0);
     return c0.map((v, j) => Math.round(v + (c1[j] - v) * f));
   });
-  const alphaOf = v => { const t = Math.min(1, Math.max(0, (v - 0.15) / 0.65)); return t * t * (3 - 2 * t); };
+  // weak values fade out, strong ones are fully opaque; real attention maps are spread out, so the ramp starts low
+  const alphaOf = v => { const t = Math.min(1, Math.max(0, (v - 0.10) / 0.45)); return t * t * (3 - 2 * t); };
 
   // ---------- status / model ----------
   let pollTimer = null;
@@ -198,15 +199,13 @@
     S.samples.forEach(s => { (groups[s.dataset] = groups[s.dataset] || []).push(s); });
     const rank = k => (order.includes(k) ? order.indexOf(k) : order.length);
     const keys = Object.keys(groups).sort((a, b) => rank(a) - rank(b));
-    // unseen demo cases first; cases whose image is (nearly) also a training image last
-    const rankOf = s => (s.demo ? 0 : s.overlap ? 2 : 1);
+    const rankOf = s => (s.demo ? 0 : 1);            // the order "<dataset> example N" was numbered in
     el.sampleList.innerHTML = keys.map(k => {
       const info = groups[k][0].dataset_info;
       const items = groups[k].slice().sort((a, b) => rankOf(a) - rankOf(b) || a.index - b.index).map(s => `
-        <button type="button" class="sample${S.sample && S.sample.id === s.id ? " on" : ""}${s.overlap ? " overlap" : ""}" data-i="${s.index}" title="${esc(s.title)}">
+        <button type="button" class="sample${S.sample && S.sample.id === s.id ? " on" : ""}" data-i="${s.index}" title="${esc(s.title)}">
           <img src="${esc(s.url)}" alt="" loading="lazy">
-          <span><span class="sample-title">${esc(s.title)}</span><br>
-          <span class="sample-sub">${esc(s.subtitle || `${s.questions.length} questions`)}</span></span>
+          <span><span class="sample-title">${esc(s.title)}</span></span>
         </button>`).join("");
       const dom = info.domain === "pathology" ? "pathology" : "radiology";
       return `<div class="sample-group ${dom}"><i class="dot"></i>${dom === "pathology" ? "Pathology" : "Radiology"} · ${esc(info.source)}<span class="src">test set</span></div>${items}`;
@@ -316,7 +315,8 @@
     if (!r || !r.heatmaps || S.overlay === "off") return null;
     const set = r.heatmaps[S.overlay];
     if (!set) return null;
-    return { grid: r.heatmaps.grid, values: set[S.source] || set.ensemble };
+    const src = (r.heatmaps.sources || []).find(x => x.name === S.source);
+    return { grid: r.heatmaps.grid, values: (src && set[src.id]) || set.ensemble };
   }
 
   function drawOverlay() {
@@ -366,16 +366,24 @@
   }
 
   function renderSourceSelect() {
+    // The networks whose map can be shown: from the current answer, or (before any answer) from the selected image
+    // type's ensemble, so the choice can be made first. Options are network names, the same in both cases.
     const r = S.current;
-    const sources = r && r.heatmaps ? r.heatmaps.sources : [];
-    const html = sources.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
+    let names = r && r.heatmaps && r.heatmaps.sources ? r.heatmaps.sources.map(x => x.name) : [];
+    if (!names.length) {
+      const d = S.datasets.find(x => x.id === S.dataset);
+      const ens = d && d.ensemble ? d.ensemble.map(e => e.model) : [];
+      names = ens.length > 1 ? ["Ensemble", ...ens] : ens;
+    }
+    if (!names.length) names = ["Ensemble"];
+    const html = names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
     if (el.sourceSelect.dataset.opts !== html) {
-      el.sourceSelect.innerHTML = html || `<option value="ensemble">Ensemble</option>`;
+      el.sourceSelect.innerHTML = html;
       el.sourceSelect.dataset.opts = html;
     }
-    if (!sources.some(s => s.id === S.source)) S.source = sources.length ? sources[0].id : "ensemble";
+    if (!names.includes(S.source)) S.source = names[0];
     el.sourceSelect.value = S.source;
-    el.sourceSelect.disabled = sources.length < 2 || S.overlay === "off";
+    el.sourceSelect.disabled = names.length < 2;
   }
 
   // ---------- domains and chips ----------
@@ -424,6 +432,7 @@
       : "Switched to Radiology: the image is greyscale, like a scan.";
     renderDomains();
     renderChips();
+    renderSourceSelect();
   }
 
   function domainOf(id) {
@@ -434,7 +443,7 @@
     const asked = q => S.results.some(r => sameQ(r.question, q));
     let items;
     if (S.sample && S.sample.questions.length) {
-      el.chipsLabel.textContent = "Verified questions for this case (reference answer on the right)";
+      el.chipsLabel.textContent = "Verified questions for this case";
       items = S.sample.questions.map(q => ({ q: q.question, ref: q.answer }));
     } else {
       el.chipsLabel.textContent = S.image ? "Suggestions" : "Suggestions (upload an image first)";
@@ -447,7 +456,7 @@
     el.chips.innerHTML = items.map((it, i) => {
       const done = asked(it.q);
       return `<button type="button" class="chip${done ? " done" : ""}" data-i="${i}">
-        <span class="q">${icon(done)}<span>${esc(cap(it.q))}</span></span>${it.ref ? `<span class="ref" title="Reference answer: ${esc(it.ref)}">${esc(it.ref)}</span>` : ""}
+        <span class="q">${icon(done)}<span>${esc(cap(it.q))}</span></span>
       </button>`;
     }).join("");
     el.chips._items = items;
@@ -460,6 +469,7 @@
     S.domainNote = null;
     renderDomains();
     renderChips();
+    renderSourceSelect();
   }
 
   // ---------- asking ----------
@@ -535,16 +545,10 @@
     renderSourceSelect();
     if (!r) { el.result.hidden = true; el.result.innerHTML = ""; return; }
     el.result.hidden = false;
-    el.result.className = `block result${r.reference ? (r.reference_match ? " match" : " mismatch") : ""}`;
+    el.result.className = "block result";
     const c = Math.max(0, Math.min(1, r.confidence || 0));
     const level = c >= 0.7 ? "" : c >= 0.4 ? " mid" : " low";
     const closed = r.kind === "closed";
-    let refTag = "";
-    if (r.reference) {
-      refTag = r.reference_match
-        ? `<span class="tag ok">Matches the reference answer</span>`
-        : `<span class="tag bad">Reference answer: ${esc(r.reference)}</span>`;
-    }
     const bars = r.alternatives.map(a => `
       <li class="${a.answer === r.answer ? "top" : ""}"><span class="lbl" title="${esc(a.answer)}">${esc(a.answer)}</span>
       <span class="bar"><i style="width:${Math.max(1, Math.round(a.p * 100))}%"></i></span><span class="val">${pct(a.p)}</span></li>`).join("");
@@ -565,7 +569,7 @@
             <circle class="fg" cx="18" cy="18" r="15.915" stroke-dasharray="${(c * 100).toFixed(1)} 100"/></svg>
           <div class="conf-val">${pct(r.confidence)}</div><div class="conf-label">confidence</div></div>
       </div>
-      <div class="tags"><span class="tag">${closed ? "Yes/no question" : r.choices ? "Choice question" : "Open question"}</span>${refTag}
+      <div class="tags"><span class="tag">${closed ? "Yes/no question" : r.choices ? "Choice question" : "Open question"}</span>
         <span class="tag time">${(r.elapsed_ms / 1000).toFixed(1)} s · ${esc(r.datasetLabel || r.dataset)}</span></div>
       <div class="sub">${closed ? "Yes or no" : r.choices ? "Options named in the question" : "Most likely answers"}</div>
       <ul class="bars">${bars}</ul>
