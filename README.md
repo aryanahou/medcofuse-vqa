@@ -92,16 +92,16 @@ warns that it can't scan large files for viruses. Unzip what you downloaded, cre
 `MedCoFuse-VQA/models/v7_1/weights` if it doesn't exist, and move the five `.safetensors` files into it. Move the
 files themselves into the folder.
 
-**Check the result.** `MedCoFuse-VQA/models/v7_1/weights/` must contain exactly these five files, with these sizes
+**Check the result.** `MedCoFuse-VQA/models/v7_1/weights/` must contain exactly these five files, around these sizes
 (`ls -l` on Mac/Linux, `dir` on Windows, or File Explorer's *Properties*):
 
-| File | Size (bytes) |
+| File | Size (kB) |
 |---|---|
-| `convnext_small_bda11463_epoch10.safetensors` | 433,796,306 |
-| `convnext_small_bda11463_epoch12.safetensors` | 433,796,306 |
-| `rad_standard_convnext_small_cc83647f_epoch18.safetensors` | 434,042,194 |
-| `rad_standard_tf_efficientnetv2_s_932b1137_epoch18.safetensors` | 374,196,338 |
-| `tf_efficientnetv2_s_92eff31f_epoch11.safetensors` | 373,950,450 |
+| `convnext_small_bda11463_epoch10.safetensors` | 423,630 |
+| `convnext_small_bda11463_epoch12.safetensors` | 423,630 |
+| `rad_standard_convnext_small_cc83647f_epoch18.safetensors` | 423,870 |
+| `rad_standard_tf_efficientnetv2_s_932b1137_epoch18.safetensors` | 365,427 |
+| `tf_efficientnetv2_s_92eff31f_epoch11.safetensors` | 365,186 |
 
 A file that is only a few KB is a Google error page rather than the weights (Drive limits how often a file can be
 downloaded per day): delete it and try again.
