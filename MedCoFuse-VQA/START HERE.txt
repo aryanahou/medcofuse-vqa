@@ -1,0 +1,59 @@
+MedCoFuse-VQA: ask questions about a medical image
+==================================================
+
+START IT
+  Windows:  double-click "Start on Windows.bat"
+            If nothing happens, or Windows says it blocked it (Smart App Control and other Windows
+            protections block .bat files that came from the internet): right-click an empty spot in
+            this folder, choose "Open in Terminal", and type:   py launch.py
+            (needs Python 3.11-3.13 from python.org; launch.py finds it even if another version is
+            the default)
+  Mac:      double-click "Start on Mac.command"
+            If macOS says it cannot be opened or verified: open System Settings > Privacy & Security,
+            scroll down, click "Open Anyway" next to "Start on Mac.command", then double-click it again.
+            Or: open the Terminal app, type  sh  and a space, drag start.sh from this folder into
+            the Terminal window, and press Return.
+  Linux:    open a terminal in this folder and type:  sh start.sh
+
+  The first start needs internet and takes about 5-15 minutes: it installs the Python
+  libraries the app needs (PyTorch, CPU version, about 1 GB) into a private folder. If no
+  Python 3.11-3.13 is installed, it also downloads its own copy of Python. Nothing else on
+  the computer is changed. Later starts take under a minute and work without internet.
+
+  The app then opens in your web browser (http://127.0.0.1:8000, or the address the window
+  prints). Keep the black window open while you use the app; close it to stop the app.
+  Everything runs on this computer.
+
+  No GPU is needed: on an ordinary laptop an answer takes a few seconds.
+  With an NVIDIA GPU (Windows or Linux) you can use it instead: start the launcher from a
+  terminal with --gpu, e.g.   "Start on Windows.bat" --gpu   (downloads ~2.5 GB once).
+
+USE IT
+  1. Upload an image (PNG, JPEG, TIFF, BMP, WebP or DICOM), drop it on the page, or click
+     one of the sample cases.
+  2. Check the image type: Radiology (SLAKE), Radiology (VQA-RAD) or Pathology (PathVQA).
+     Each answers with the checkpoint trained on that dataset. Sample cases set it for you, and
+     an upload switches to Pathology (colour) or Radiology (greyscale) by itself.
+  3. Type a question and press Enter. Both kinds work:
+       yes/no questions:  "Is there a fracture?"  "Is this image normal?"
+       open questions:    "Which organ is abnormal?"  "What modality is this?"  "Where is the lesion?"
+  The app shows the answer, how confident it is, the alternatives, and heat maps of the
+  image regions the answer came from. "Image reliance" tells you whether the answer really
+  depended on the image or mostly on the wording of the question.
+
+GOOD TO KNOW
+  - The model picks its answer from the answers it saw in training; it cannot invent a new one.
+  - Accuracy on the benchmarks' test sets is shown under "About" in the app.
+  - Research prototype. NOT a medical device: do not use it for diagnosis or treatment.
+  - Needs about 3 GB of free memory (RAM) and 3 GB of disk space.
+
+IF SOMETHING GOES WRONG
+  - "Could not install PyTorch": check the internet connection and start again.
+  - The browser did not open: open the address printed in the black window yourself.
+  - Start over: delete the libraries folder below and start again.
+
+UNINSTALL
+  Delete this folder and the libraries folder:
+    Windows:  %LOCALAPPDATA%\MedCoFuseVQA
+    Mac:      ~/Library/Application Support/MedCoFuseVQA
+    Linux:    ~/.local/share/medcofuse-vqa

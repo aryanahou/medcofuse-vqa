@@ -1,0 +1,7 @@
+{
+ "about": "This copy of the app carries its model in models/ and downloads nothing.",
+ "hub": null,
+ "revision": null,
+ "default_model": "v7_1",
+ "bundles": null
+}

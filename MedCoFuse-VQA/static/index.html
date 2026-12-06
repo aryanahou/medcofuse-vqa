@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedCoFuse VQA</title>
+<meta name="description" content="Ask questions about a radiology or pathology image and see where the model looked.">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img src="/static/favicon.svg" alt="" width="28" height="28">
+    <div class="brand-text">
+      <span class="brand-name">MedCoFuse VQA</span>
+      <span class="brand-sub">Visual question answering for radiology and pathology</span>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <label class="model-picker"><span>Model</span>
+      <select id="modelSelect" aria-label="Model"></select>
+    </label>
+    <span id="statusPill" class="status" role="status"><span class="dot"></span><span id="statusText">Connecting</span></span>
+    <button id="aboutBtn" class="btn btn-quiet" type="button">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="10" cy="6.3" r="1" fill="currentColor"/></svg>
+      About
+    </button>
+  </div>
+</header>
+
+<div id="mockBanner" class="banner" hidden>Mock mode: answers and heat maps are generated for interface testing. They do not come from the model.</div>
+
+<main class="layout">
+  <!-- left: images -->
+  <aside class="pane cases" aria-label="Images">
+    <button id="uploadBtn" class="dropzone" type="button">
+      <span class="dz-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4.5m0 0L7.5 9M12 4.5 16.5 9M4.5 15v3a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="dz-title">Upload an image</span>
+      <span class="dz-sub">or drop it on the viewer<br>PNG, JPEG, TIFF or DICOM</span>
+    </button>
+    <input type="file" id="fileInput" accept="image/*,.dcm,.dicom,.tif,.tiff" hidden>
+    <p class="privacy">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="9" width="11" height="8" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 9V6.8a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+      <span>Uploads stay in the server's memory and are never saved. Don't upload images that identify a patient.</span>
+    </p>
+
+    <div class="section-head">
+      <span class="section-label">Sample cases</span><span id="sampleCount" class="count"></span>
+    </div>
+    <p class="hint" id="sampleHint" hidden>Test-set images from the benchmarks. Every listed question was answered correctly by this model when the bundle was built. <i>Unseen</i> cases have no copy of their image in the training data.</p>
+    <div id="sampleList" class="sample-list"></div>
+  </aside>
+
+  <!-- centre: viewer -->
+  <section class="viewer" aria-label="Image viewer">
+    <div class="viewer-toolbar">
+      <div class="seg seg-dark" id="overlaySeg" role="group" aria-label="Heat map">
+        <button type="button" data-v="off">Image</button>
+        <button type="button" data-v="attention" class="on">Attention</button>
+        <button type="button" data-v="gradcam">Grad-CAM</button>
+      </div>
+      <label class="tool"><span>Map of</span><select id="sourceSelect" aria-label="Which model's map"></select></label>
+      <label class="tool"><span>Opacity</span><input type="range" id="opacity" min="0" max="100" value="60" aria-label="Heat map opacity"></label>
+      <label class="tool check" title="Show the square, border-trimmed picture the network actually receives"><input type="checkbox" id="showInput"><span>Network input</span></label>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="empty" id="emptyState">
+        <div class="empty-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="9" width="34" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="19" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m9 35 10-10 7 7 5-5 8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <p class="empty-title">No image yet</p>
+        <p id="emptyNote">Upload an image or pick a sample case on the left.</p>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap" hidden>
+        <img id="photo" alt="Uploaded medical image">
+        <canvas id="overlay" aria-hidden="true"></canvas>
+      </div>
+      <div class="drop-veil" id="dropVeil"><span>Drop the image to upload it</span></div>
+    </div>
+
+    <div class="viewer-foot">
+      <div id="imageMeta" class="image-meta"></div>
+      <div class="legend" id="legend" hidden>
+        <span>low</span><i class="ramp"></i><span>high</span>
+        <span id="legendText" class="legend-text"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- right: question and answer -->
+  <aside class="pane qa" aria-label="Question and answer">
+    <div class="block">
+      <div class="section-head">
+        <span class="section-label" id="domainLabel">Image type</span>
+        <span class="info" tabindex="0" aria-describedby="domainTip">?
+          <span class="tip" id="domainTip" role="tooltip">Each image type has its own checkpoint, trained on that benchmark. The selected one answers the question. Sample cases select it for you; for an upload, pick the type that matches the image.</span>
+        </span>
+      </div>
+      <div class="seg-cards" id="domainSeg" role="group" aria-labelledby="domainLabel"></div>
+      <p class="hint" id="domainHint"></p>
+      <p class="hint note" id="domainNote" hidden></p>
+    </div>
+
+    <form class="block" id="askForm" autocomplete="off">
+      <label class="section-label" for="question">Question</label>
+      <div class="composer">
+        <textarea id="question" rows="2" maxlength="300" placeholder="Ask about the image, e.g. Which organ is abnormal?"></textarea>
+        <div class="composer-foot">
+          <span class="hint">Enter to ask · Shift+Enter for a new line</span>
+          <button class="btn btn-primary" id="askBtn" type="submit">Ask</button>
+        </div>
+      </div>
+      <div class="chips-label" id="chipsLabel"></div>
+      <div class="chips" id="chips"></div>
+    </form>
+
+    <div id="error" class="alert" role="alert" hidden></div>
+    <div id="result" class="block result" hidden></div>
+
+    <div class="block" id="historyBlock" hidden>
+      <div class="section-label">Earlier questions on this image</div>
+      <ol id="history" class="history"></ol>
+    </div>
+  </aside>
+</main>
+
+<footer class="foot">
+  Research prototype trained on public benchmarks (SLAKE, VQA-RAD, PathVQA). Not a medical device; do not use it for diagnosis or treatment decisions.
+</footer>
+
+<dialog id="about" aria-labelledby="aboutTitle">
+  <form method="dialog" class="dialog-head">
+    <h2 id="aboutTitle">About this model</h2>
+    <button class="btn btn-quiet" value="close" aria-label="Close">Close</button>
+  </form>
+  <div id="aboutBody" class="dialog-body"></div>
+</dialog>
+
+<script src="/static/app.js" defer></script>
+</body>
+</html>

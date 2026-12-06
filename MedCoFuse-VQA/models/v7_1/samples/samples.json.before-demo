@@ -1,0 +1,1090 @@
+{
+ "model": "MedCoFuse-VQA v7.1",
+ "built": "2026-12-04T19:36:02+00:00",
+ "cases": [
+  {
+   "id": "slake-1",
+   "file": "slake-1.jpg",
+   "dataset": "slake",
+   "source": "SLAKE test set",
+   "title": "SLAKE case 1",
+   "meta": {
+    "modality": "CT",
+    "location": "Abdomen",
+    "img_name": "xmlab252/source.jpg"
+   },
+   "md5": "81a9374a3405a9790c001b2b5aca2b9c",
+   "questions": [
+    {
+     "question": "which is bigger in this image, kidney or spleen?",
+     "answer": "spleen",
+     "predicted": "spleen",
+     "confidence": 0.9492,
+     "kind": "open",
+     "category": "size",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9492,
+      "p_other": 0.0737,
+      "delta": 0.8755,
+      "changed": 3,
+      "n": 4
+     }
+    },
+    {
+     "question": "which is the kidney?",
+     "answer": "symmetrical to the bone marrow",
+     "predicted": "symmetrical to the bone marrow",
+     "confidence": 0.8924,
+     "kind": "open",
+     "category": "other",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.8924,
+      "p_other": 0.0876,
+      "delta": 0.8047,
+      "changed": 2,
+      "n": 4
+     }
+    },
+    {
+     "question": "which part of the body does this image belong to?",
+     "answer": "abdomen",
+     "predicted": "abdomen",
+     "confidence": 0.9727,
+     "kind": "open",
+     "category": "organ",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9727,
+      "p_other": 0.2445,
+      "delta": 0.7282,
+      "changed": 3,
+      "n": 4
+     }
+    },
+    {
+     "question": "what diseases are included in the picture?",
+     "answer": "liver cancer",
+     "predicted": "liver cancer",
+     "confidence": 0.9382,
+     "kind": "open",
+     "category": "abnormality",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9382,
+      "p_other": 0.2535,
+      "delta": 0.6846,
+      "changed": 3,
+      "n": 4
+     }
+    }
+   ],
+   "subtitle": "4 verified questions"
+  },
+  {
+   "id": "slake-2",
+   "file": "slake-2.jpg",
+   "dataset": "slake",
+   "source": "SLAKE test set",
+   "title": "SLAKE case 2",
+   "meta": {
+    "modality": "X-Ray",
+    "location": "Lung",
+    "img_name": "xmlab350/source.jpg"
+   },
+   "md5": "981efbb6596416d73d2338c36a125efd",
+   "questions": [
+    {
+     "question": "what organ system is pictured?",
+     "answer": "chest",
+     "predicted": "chest",
+     "confidence": 0.9705,
+     "kind": "open",
+     "category": "organ",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9705,
+      "p_other": 0.2414,
+      "delta": 0.7292,
+      "changed": 3,
+      "n": 4
+     }
+    },
+    {
+     "question": "how much damage will be caused to the body taking such an image?",
+     "answer": "a little",
+     "predicted": "a little",
+     "confidence": 0.9653,
+     "kind": "open",
+     "category": "other",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9653,
+      "p_other": 0.2419,
+      "delta": 0.7235,
+      "changed": 3,
+      "n": 4
+     }
+    },
+    {
+     "question": "is this a coronal plane?",
+     "answer": "yes",
+     "predicted": "yes",
+     "confidence": 0.9793,
+     "kind": "closed",
+     "category": "plane",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9793,
+      "p_other": 0.366,
+      "delta": 0.6134,
+      "changed": 3,
+      "n": 4
+     }
+    },
+    {
+     "question": "what color is the lung in the picture?",
+     "answer": "black",
+     "predicted": "black",
+     "confidence": 0.9718,
+     "kind": "open",
+     "category": "color",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9718,
+      "p_other": 0.6415,
+      "delta": 0.3303,
+      "changed": 1,
+      "n": 4
+     }
+    }
+   ],
+   "subtitle": "4 verified questions"
+  },
+  {
+   "id": "slake-3",
+   "file": "slake-3.jpg",
+   "dataset": "slake",
+   "source": "SLAKE test set",
+   "title": "SLAKE case 3",
+   "meta": {
+    "modality": "CT",
+    "location": "Brain_Face",
+    "img_name": "xmlab407/source.jpg"
+   },
+   "md5": "7361029f518d3abac834d512376d8dc8",
+   "questions": [
+    {
+     "question": "what is the largest organ in the picture?",
+     "answer": "brain",
+     "predicted": "brain",
+     "confidence": 0.9736,
+     "kind": "open",
+     "category": "organ",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9736,
+      "p_other": 0.0002,
+      "delta": 0.9734,
+      "changed": 4,
+      "n": 4
+     }
+    },
+    {
+     "question": "where is the tooth in this image?",
+     "answer": "top",
+     "predicted": "top",
+     "confidence": 0.8878,
+     "kind": "open",
+     "category": "position",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.8878,
+      "p_other": 0.3081,
+      "delta": 0.5797,
+      "changed": 2,
+      "n": 4
+     }
+    },
+    {
+     "question": "what modality is shown in this image?",
+     "answer": "ct",
+     "predicted": "ct",
+     "confidence": 0.9677,
+     "kind": "open",
+     "category": "modality",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9677,
+      "p_other": 0.4827,
+      "delta": 0.485,
+      "changed": 2,
+      "n": 4
+     }
+    },
+    {
+     "question": "in what plane is this image scanned?",
+     "answer": "transverse plane",
+     "predicted": "transverse plane",
+     "confidence": 0.9724,
+     "kind": "open",
+     "category": "plane",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9724,
+      "p_other": 0.4892,
+      "delta": 0.4831,
+      "changed": 2,
+      "n": 4
+     }
+    }
+   ],
+   "subtitle": "4 verified questions"
+  },
+  {
+   "id": "slake-4",
+   "file": "slake-4.jpg",
+   "dataset": "slake",
+   "source": "SLAKE test set",
+   "title": "SLAKE case 4",
+   "meta": {
+    "modality": "CT",
+    "location": "Abdomen",
+    "img_name": "xmlab250/source.jpg"
+   },
+   "md5": "7ec634c30964dbdedb5fe81da1f48332",
+   "questions": [
+    {
+     "question": "how many kidneys in this image?",
+     "answer": "0",
+     "predicted": "0",
+     "confidence": 0.9703,
+     "kind": "open",
+     "category": "count",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9703,
+      "p_other": 0.076,
+      "delta": 0.8943,
+      "changed": 4,
+      "n": 4
+     }
+    },
+    {
+     "question": "which part of the body does this image belong to?",
+     "answer": "abdomen",
+     "predicted": "abdomen",
+     "confidence": 0.9769,
+     "kind": "open",
+     "category": "organ",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9769,
+      "p_other": 0.2434,
+      "delta": 0.7335,
+      "changed": 3,
+      "n": 4
+     }
+    },
+    {
+     "question": "what diseases are included in the picture?",
+     "answer": "liver cancer",
+     "predicted": "liver cancer",
+     "confidence": 0.9606,
+     "kind": "open",
+     "category": "abnormality",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9606,
+      "p_other": 0.2479,
+      "delta": 0.7127,
+      "changed": 3,
+      "n": 4
+     }
+    },
+    {
+     "question": "where is/are the abnormality located?",
+     "answer": "liver",
+     "predicted": "liver",
+     "confidence": 0.8506,
+     "kind": "open",
+     "category": "position",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.8506,
+      "p_other": 0.2172,
+      "delta": 0.6334,
+      "changed": 3,
+      "n": 4
+     }
+    }
+   ],
+   "subtitle": "4 verified questions"
+  },
+  {
+   "id": "slake-5",
+   "file": "slake-5.jpg",
+   "dataset": "slake",
+   "source": "SLAKE test set",
+   "title": "SLAKE case 5",
+   "meta": {
+    "modality": "X-Ray",
+    "location": "Lung",
+    "img_name": "xmlab311/source.jpg"
+   },
+   "md5": "9f202f2714f8fc176157d7eac239e7e4",
+   "questions": [
+    {
+     "question": "how much damage will be caused to the body taking such an image?",
+     "answer": "a little",
+     "predicted": "a little",
+     "confidence": 0.9659,
+     "kind": "open",
+     "category": "other",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9659,
+      "p_other": 0.2417,
+      "delta": 0.7241,
+      "changed": 3,
+      "n": 4
+     }
+    },
+    {
+     "question": "is this a transverse plane?",
+     "answer": "no",
+     "predicted": "no",
+     "confidence": 0.9807,
+     "kind": "closed",
+     "category": "plane",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9807,
+      "p_other": 0.2735,
+      "delta": 0.7071,
+      "changed": 3,
+      "n": 4
+     }
+    },
+    {
+     "question": "which organs/organ in the picture belong to the circulatory system?",
+     "answer": "heart",
+     "predicted": "heart",
+     "confidence": 0.966,
+     "kind": "open",
+     "category": "organ",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.966,
+      "p_other": 0.4922,
+      "delta": 0.4738,
+      "changed": 2,
+      "n": 4
+     }
+    },
+    {
+     "question": "is the lung abnormal?",
+     "answer": "yes",
+     "predicted": "yes",
+     "confidence": 0.9814,
+     "kind": "closed",
+     "category": "abnormality",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9814,
+      "p_other": 0.5118,
+      "delta": 0.4697,
+      "changed": 2,
+      "n": 4
+     }
+    }
+   ],
+   "subtitle": "4 verified questions"
+  },
+  {
+   "id": "slake-6",
+   "file": "slake-6.jpg",
+   "dataset": "slake",
+   "source": "SLAKE test set",
+   "title": "SLAKE case 6",
+   "meta": {
+    "modality": "MRI",
+    "location": "Brain_Tissue",
+    "img_name": "xmlab498/source.jpg"
+   },
+   "md5": "948b2eb74aaef59d80ffd43fe675b02f",
+   "questions": [
+    {
+     "question": "what diseases are included in the picture?",
+     "answer": "brain edema, brain enhancing tumor, brain non-enhancing tumor",
+     "predicted": "brain edema, brain enhancing tumor, brain non-enhancing tumor",
+     "confidence": 0.9133,
+     "kind": "open",
+     "category": "abnormality",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9133,
+      "p_other": 0.1289,
+      "delta": 0.7845,
+      "changed": 3,
+      "n": 4
+     }
+    },
+    {
+     "question": "which organ system is imaged?",
+     "answer": "head",
+     "predicted": "head",
+     "confidence": 0.9725,
+     "kind": "open",
+     "category": "organ",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9725,
+      "p_other": 0.243,
+      "delta": 0.7296,
+      "changed": 3,
+      "n": 4
+     }
+    },
+    {
+     "question": "is this a ct scan?",
+     "answer": "no",
+     "predicted": "no",
+     "confidence": 0.9836,
+     "kind": "closed",
+     "category": "modality",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9836,
+      "p_other": 0.2685,
+      "delta": 0.7151,
+      "changed": 3,
+      "n": 4
+     }
+    },
+    {
+     "question": "what kind of symptoms will the disease on the left lobe of brain in the picture bring to the patient?",
+     "answer": "visual impairment, vomiting, tinnitus, increased intracranial pressure",
+     "predicted": "visual impairment, vomiting, tinnitus, increased intracranial pressure",
+     "confidence": 0.9008,
+     "kind": "open",
+     "category": "position",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9008,
+      "p_other": 0.2747,
+      "delta": 0.6261,
+      "changed": 1,
+      "n": 4
+     }
+    }
+   ],
+   "subtitle": "4 verified questions"
+  },
+  {
+   "id": "vqarad-1",
+   "file": "vqarad-1.jpg",
+   "dataset": "vqarad",
+   "source": "VQA-RAD test set",
+   "title": "VQA-RAD case 1",
+   "meta": {},
+   "md5": "ad3fe7166b2577d47ff503f932a71ccc",
+   "questions": [
+    {
+     "question": "what imaging modality was used to take this image?",
+     "answer": "xray",
+     "predicted": "x-ray",
+     "confidence": 0.9602,
+     "kind": "open",
+     "category": "modality",
+     "exact_match": false,
+     "reliance": {
+      "p_image": 0.9602,
+      "p_other": 0.1493,
+      "delta": 0.8109,
+      "changed": 3,
+      "n": 4
+     }
+    },
+    {
+     "question": "where is the abnormal mass located with respect to the lungs?",
+     "answer": "right upper lobe",
+     "predicted": "right upper lobe",
+     "confidence": 0.8143,
+     "kind": "open",
+     "category": "position",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.8144,
+      "p_other": 0.0658,
+      "delta": 0.7486,
+      "changed": 3,
+      "n": 4
+     }
+    },
+    {
+     "question": "how large is the mass in the right upper quadrant?",
+     "answer": "3.4 cm",
+     "predicted": "3.4 cm",
+     "confidence": 0.8692,
+     "kind": "open",
+     "category": "position",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.8693,
+      "p_other": 0.1889,
+      "delta": 0.6804,
+      "changed": 2,
+      "n": 4
+     }
+    },
+    {
+     "question": "size of the mass in the right upper quadrant?",
+     "answer": "3.4 cm",
+     "predicted": "3.4 cm",
+     "confidence": 0.9599,
+     "kind": "open",
+     "category": "position",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9599,
+      "p_other": 0.3103,
+      "delta": 0.6496,
+      "changed": 1,
+      "n": 4
+     }
+    }
+   ],
+   "subtitle": "4 verified questions"
+  },
+  {
+   "id": "vqarad-2",
+   "file": "vqarad-2.jpg",
+   "dataset": "vqarad",
+   "source": "VQA-RAD test set",
+   "title": "VQA-RAD case 2",
+   "meta": {},
+   "md5": "542479d5e24c81d12cc81e82d8f488e3",
+   "questions": [
+    {
+     "question": "which sign do you see in the aortopulmonary window in this image?",
+     "answer": "middle mogul",
+     "predicted": "middle mogul",
+     "confidence": 0.9683,
+     "kind": "open",
+     "category": "other",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9683,
+      "p_other": 0.2118,
+      "delta": 0.7565,
+      "changed": 2,
+      "n": 4
+     }
+    },
+    {
+     "question": "what characteristic finding do you see in the aortopulmonary window?",
+     "answer": "middle mogul",
+     "predicted": "middle mogul",
+     "confidence": 0.9765,
+     "kind": "open",
+     "category": "other",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9765,
+      "p_other": 0.2797,
+      "delta": 0.6968,
+      "changed": 2,
+      "n": 4
+     }
+    },
+    {
+     "question": "how would you describe the aortopulmonary window?",
+     "answer": "middle mogul",
+     "predicted": "middle mogul",
+     "confidence": 0.9799,
+     "kind": "open",
+     "category": "other",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9799,
+      "p_other": 0.3321,
+      "delta": 0.6478,
+      "changed": 2,
+      "n": 4
+     }
+    }
+   ],
+   "subtitle": "3 verified questions"
+  },
+  {
+   "id": "vqarad-3",
+   "file": "vqarad-3.jpg",
+   "dataset": "vqarad",
+   "source": "VQA-RAD test set",
+   "title": "VQA-RAD case 3",
+   "meta": {},
+   "md5": "0df787bc0282a37dd1d19c587f26f039",
+   "questions": [
+    {
+     "question": "what side of the brain is a lesion on?",
+     "answer": "left",
+     "predicted": "left",
+     "confidence": 0.9087,
+     "kind": "open",
+     "category": "abnormality",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9086,
+      "p_other": 0.0477,
+      "delta": 0.8608,
+      "changed": 4,
+      "n": 4
+     }
+    },
+    {
+     "question": "is the lesion on the left or right side of the brain?",
+     "answer": "left",
+     "predicted": "left",
+     "confidence": 0.9302,
+     "kind": "open",
+     "category": "position",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9302,
+      "p_other": 0.0827,
+      "delta": 0.8474,
+      "changed": 4,
+      "n": 4
+     }
+    },
+    {
+     "question": "is the lesion wedge-shaped?",
+     "answer": "yes",
+     "predicted": "yes",
+     "confidence": 0.9591,
+     "kind": "closed",
+     "category": "abnormality",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9591,
+      "p_other": 0.3019,
+      "delta": 0.6572,
+      "changed": 3,
+      "n": 4
+     }
+    },
+    {
+     "question": "is this consistent with an acute infarction?",
+     "answer": "yes",
+     "predicted": "yes",
+     "confidence": 0.9622,
+     "kind": "closed",
+     "category": "abnormality",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9622,
+      "p_other": 0.5459,
+      "delta": 0.4163,
+      "changed": 2,
+      "n": 4
+     }
+    }
+   ],
+   "subtitle": "4 verified questions"
+  },
+  {
+   "id": "vqarad-4",
+   "file": "vqarad-4.jpg",
+   "dataset": "vqarad",
+   "source": "VQA-RAD test set",
+   "title": "VQA-RAD case 4",
+   "meta": {},
+   "md5": "6a4dff7bac60a5a68934e1da4954064d",
+   "questions": [
+    {
+     "question": "what abnormality is present?",
+     "answer": "bleeding in the right posteroinferior cerebellum",
+     "predicted": "bleeding in the right posteroinferior cerebellum",
+     "confidence": 0.9823,
+     "kind": "open",
+     "category": "abnormality",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9823,
+      "p_other": 0.001,
+      "delta": 0.9812,
+      "changed": 4,
+      "n": 4
+     }
+    },
+    {
+     "question": "where is the abnormality?",
+     "answer": "right posteroinferior cerebellum",
+     "predicted": "right posteroinferior cerebellum",
+     "confidence": 0.9792,
+     "kind": "open",
+     "category": "position",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9792,
+      "p_other": 0.0003,
+      "delta": 0.9789,
+      "changed": 4,
+      "n": 4
+     }
+    },
+    {
+     "question": "is this a ct of the abdomen?",
+     "answer": "no",
+     "predicted": "no",
+     "confidence": 0.9113,
+     "kind": "closed",
+     "category": "modality",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9113,
+      "p_other": 0.5081,
+      "delta": 0.4032,
+      "changed": 2,
+      "n": 4
+     }
+    }
+   ],
+   "subtitle": "3 verified questions"
+  },
+  {
+   "id": "pathvqa-1",
+   "file": "pathvqa-1.jpg",
+   "dataset": "pathvqa",
+   "source": "PathVQA test set",
+   "title": "PathVQA case 1",
+   "meta": {},
+   "md5": "31881568574d9eec0fa6a4dc3647f018",
+   "questions": [
+    {
+     "question": "where is this?",
+     "answer": "lung",
+     "predicted": "lung",
+     "confidence": 0.9343,
+     "kind": "open",
+     "category": "position",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9343,
+      "p_other": 0.478,
+      "delta": 0.4563,
+      "changed": 2,
+      "n": 4
+     }
+    },
+    {
+     "question": "what is present?",
+     "answer": "respiratory",
+     "predicted": "respiratory",
+     "confidence": 0.867,
+     "kind": "open",
+     "category": "finding",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.8669,
+      "p_other": 0.4608,
+      "delta": 0.4061,
+      "changed": 2,
+      "n": 4
+     }
+    },
+    {
+     "question": "how many antitrypsin does this image show lung, emphysema and bronchial hemorrhage, alpha-deficiency?",
+     "answer": "1",
+     "predicted": "1",
+     "confidence": 0.8679,
+     "kind": "open",
+     "category": "count",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.8679,
+      "p_other": 0.8803,
+      "delta": -0.0124,
+      "changed": 0,
+      "n": 4
+     }
+    }
+   ],
+   "subtitle": "3 verified questions"
+  },
+  {
+   "id": "pathvqa-2",
+   "file": "pathvqa-2.jpg",
+   "dataset": "pathvqa",
+   "source": "PathVQA test set",
+   "title": "PathVQA case 2",
+   "meta": {},
+   "md5": "c2b6aa625ca19970e1e13c87dab8ee72",
+   "questions": [
+    {
+     "question": "what does this image show?",
+     "answer": "heart",
+     "predicted": "heart",
+     "confidence": 0.9538,
+     "kind": "open",
+     "category": "finding",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9538,
+      "p_other": 0.2393,
+      "delta": 0.7145,
+      "changed": 3,
+      "n": 4
+     }
+    },
+    {
+     "question": "what is present?",
+     "answer": "cardiovascular",
+     "predicted": "cardiovascular",
+     "confidence": 0.9332,
+     "kind": "open",
+     "category": "finding",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9332,
+      "p_other": 0.2357,
+      "delta": 0.6976,
+      "changed": 3,
+      "n": 4
+     }
+    },
+    {
+     "question": "where is this from?",
+     "answer": "heart",
+     "predicted": "heart",
+     "confidence": 0.969,
+     "kind": "open",
+     "category": "position",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.969,
+      "p_other": 0.3237,
+      "delta": 0.6452,
+      "changed": 2,
+      "n": 4
+     }
+    },
+    {
+     "question": "is cardiovascular present?",
+     "answer": "yes",
+     "predicted": "yes",
+     "confidence": 0.9805,
+     "kind": "closed",
+     "category": "other",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9805,
+      "p_other": 0.8116,
+      "delta": 0.1689,
+      "changed": 1,
+      "n": 4
+     }
+    }
+   ],
+   "subtitle": "4 verified questions"
+  },
+  {
+   "id": "pathvqa-3",
+   "file": "pathvqa-3.jpg",
+   "dataset": "pathvqa",
+   "source": "PathVQA test set",
+   "title": "PathVQA case 3",
+   "meta": {},
+   "md5": "edab8bf798db7639ef2dca63e29b0ba5",
+   "questions": [
+    {
+     "question": "what does this image show?",
+     "answer": "heart",
+     "predicted": "heart",
+     "confidence": 0.9323,
+     "kind": "open",
+     "category": "finding",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9323,
+      "p_other": 0.2447,
+      "delta": 0.6876,
+      "changed": 3,
+      "n": 4
+     }
+    },
+    {
+     "question": "what is present?",
+     "answer": "cardiovascular",
+     "predicted": "cardiovascular",
+     "confidence": 0.9119,
+     "kind": "open",
+     "category": "finding",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9119,
+      "p_other": 0.241,
+      "delta": 0.6709,
+      "changed": 3,
+      "n": 4
+     }
+    },
+    {
+     "question": "where is this from?",
+     "answer": "heart",
+     "predicted": "heart",
+     "confidence": 0.9568,
+     "kind": "open",
+     "category": "position",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9568,
+      "p_other": 0.3268,
+      "delta": 0.6301,
+      "changed": 2,
+      "n": 4
+     }
+    },
+    {
+     "question": "is cardiovascular present?",
+     "answer": "yes",
+     "predicted": "yes",
+     "confidence": 0.9895,
+     "kind": "closed",
+     "category": "other",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9895,
+      "p_other": 0.8094,
+      "delta": 0.1801,
+      "changed": 1,
+      "n": 4
+     }
+    }
+   ],
+   "subtitle": "4 verified questions"
+  },
+  {
+   "id": "pathvqa-4",
+   "file": "pathvqa-4.jpg",
+   "dataset": "pathvqa",
+   "source": "PathVQA test set",
+   "title": "PathVQA case 4",
+   "meta": {},
+   "md5": "6531d845fb0a2b3a9a400ff45cad844f",
+   "questions": [
+    {
+     "question": "what does this image show?",
+     "answer": "lung",
+     "predicted": "lung",
+     "confidence": 0.9027,
+     "kind": "open",
+     "category": "finding",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9027,
+      "p_other": 0.1817,
+      "delta": 0.721,
+      "changed": 2,
+      "n": 4
+     }
+    },
+    {
+     "question": "what is present?",
+     "answer": "respiratory",
+     "predicted": "respiratory",
+     "confidence": 0.9508,
+     "kind": "open",
+     "category": "finding",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9508,
+      "p_other": 0.4398,
+      "delta": 0.511,
+      "changed": 2,
+      "n": 4
+     }
+    },
+    {
+     "question": "where is this?",
+     "answer": "lung",
+     "predicted": "lung",
+     "confidence": 0.9671,
+     "kind": "open",
+     "category": "position",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9671,
+      "p_other": 0.4698,
+      "delta": 0.4974,
+      "changed": 2,
+      "n": 4
+     }
+    }
+   ],
+   "subtitle": "3 verified questions"
+  },
+  {
+   "id": "pathvqa-5",
+   "file": "pathvqa-5.jpg",
+   "dataset": "pathvqa",
+   "source": "PathVQA test set",
+   "title": "PathVQA case 5",
+   "meta": {},
+   "md5": "d25f7461005613864c4741fdbd4b9c19",
+   "questions": [
+    {
+     "question": "what is present?",
+     "answer": "respiratory",
+     "predicted": "respiratory",
+     "confidence": 0.8805,
+     "kind": "open",
+     "category": "finding",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.8805,
+      "p_other": 0.4574,
+      "delta": 0.423,
+      "changed": 2,
+      "n": 4
+     }
+    },
+    {
+     "question": "where is this?",
+     "answer": "lung",
+     "predicted": "lung",
+     "confidence": 0.8745,
+     "kind": "open",
+     "category": "position",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.8745,
+      "p_other": 0.4929,
+      "delta": 0.3816,
+      "changed": 2,
+      "n": 4
+     }
+    },
+    {
+     "question": "how many antitrypsin was talc used to sclerose emphysematous lung, alpha-deficiency?",
+     "answer": "1",
+     "predicted": "1",
+     "confidence": 0.9587,
+     "kind": "open",
+     "category": "count",
+     "exact_match": true,
+     "reliance": {
+      "p_image": 0.9587,
+      "p_other": 0.853,
+      "delta": 0.1056,
+      "changed": 0,
+      "n": 4
+     }
+    }
+   ],
+   "subtitle": "3 verified questions"
+  }
+ ]
+}

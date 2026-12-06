@@ -1,0 +1,160 @@
+{
+ "format": "medcofuse-app-bundle/1",
+ "label": "MedCoFuse-VQA v7.1",
+ "created": "2026-12-04T19:29:25+00:00",
+ "notebook": "MedCoFuse_VQA_v7_1.ipynb",
+ "vqarad_model": {
+  "protocol": "standard (v7.1 Stage R, VQA-RAD's literature split)",
+  "ensemble_weights": [
+   0.5,
+   0.5
+  ],
+  "extra_answers": 60,
+  "runs": {
+   "convnext_small.fb_in22k_ft_in1k_384": "rad_standard_convnext_small_cc83647f.pkl",
+   "tf_efficientnetv2_s.in21k_ft_in1k": "rad_standard_tf_efficientnetv2_s_932b1137.pkl"
+  },
+  "epochs": {
+   "convnext_small.fb_in22k_ft_in1k_384": 20,
+   "tf_efficientnetv2_s.in21k_ft_in1k": 20
+  }
+ },
+ "backbones": [
+  "convnext_small.fb_in22k_ft_in1k_384",
+  "tf_efficientnetv2_s.in21k_ft_in1k"
+ ],
+ "dataset_order": [
+  "pathvqa",
+  "slake",
+  "vqarad"
+ ],
+ "n_dataset_tokens": 4,
+ "datasets": {
+  "slake": {
+   "ensemble_weights": [
+    0.5,
+    0.5
+   ],
+   "models": {
+    "convnext_small.fb_in22k_ft_in1k_384": {
+     "weights": "weights/convnext_small_bda11463_epoch10.safetensors",
+     "use_tta": false
+    },
+    "tf_efficientnetv2_s.in21k_ft_in1k": {
+     "weights": "weights/tf_efficientnetv2_s_92eff31f_epoch11.safetensors",
+     "use_tta": true
+    }
+   }
+  },
+  "vqarad": {
+   "ensemble_weights": [
+    0.5,
+    0.5
+   ],
+   "detail": "VQA-RAD-trained checkpoint: clinician-written questions on CT, MRI and X-ray",
+   "models": {
+    "convnext_small.fb_in22k_ft_in1k_384": {
+     "weights": "weights/rad_standard_convnext_small_cc83647f_epoch18.safetensors",
+     "use_tta": true
+    },
+    "tf_efficientnetv2_s.in21k_ft_in1k": {
+     "weights": "weights/rad_standard_tf_efficientnetv2_s_932b1137_epoch18.safetensors",
+     "use_tta": true
+    }
+   }
+  },
+  "pathvqa": {
+   "ensemble_weights": [
+    0.75,
+    0.25
+   ],
+   "models": {
+    "convnext_small.fb_in22k_ft_in1k_384": {
+     "weights": "weights/convnext_small_bda11463_epoch12.safetensors",
+     "use_tta": false
+    },
+    "tf_efficientnetv2_s.in21k_ft_in1k": {
+     "weights": "weights/tf_efficientnetv2_s_92eff31f_epoch11.safetensors",
+     "use_tta": false
+    }
+   }
+  }
+ },
+ "arch": {
+  "d_model": 512,
+  "n_heads": 8,
+  "n_latents": 64,
+  "n_resampler_layers": 2,
+  "n_fusion_layers": 4,
+  "dropout": 0.1,
+  "multi_scale": true,
+  "drop_path": 0.1,
+  "text_encoder": "google-bert/bert-base-uncased",
+  "img_size": 384,
+  "cache_px": 416,
+  "trim_borders": true,
+  "max_q_len": 40
+ },
+ "answers_file": "answers.json",
+ "text_encoder_dir": "text_encoder",
+ "answer_canon": true,
+ "portable": true,
+ "notebook_version": null,
+ "choice_decoding": false,
+ "facts_datasets_used": [],
+ "notebook_writer": true,
+ "versions": {
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "timm": "1.0.31",
+  "transformers": "5.24.0",
+  "python": "3.13.16"
+ },
+ "benchmark": {
+  "matching": "canonical",
+  "datasets": {
+   "slake": {
+    "n": 1061,
+    "overall": 82.564,
+    "overall_exact": 82.564,
+    "yesno": 88.732,
+    "open": 79.845,
+    "open_exact": 79.845,
+    "notebook_overall": 83.6,
+    "notebook_n": 1061,
+    "agreement": 91.29,
+    "n_compared": 310
+   },
+   "vqarad": {
+    "n": 451,
+    "overall": 70.067,
+    "overall_exact": 68.736,
+    "yesno": 81.275,
+    "open": 56.0,
+    "open_exact": 53.0,
+    "notebook_overall": 70.067,
+    "notebook_n": 451,
+    "agreement": 99.765,
+    "n_compared": 425
+   },
+   "pathvqa": {
+    "n": 6111,
+    "overall": 62.936,
+    "overall_exact": 62.936,
+    "yesno": 88.72,
+    "open": 31.443,
+    "open_exact": 31.443,
+    "notebook_overall": 63.59,
+    "notebook_n": 6111,
+    "agreement": 73.454,
+    "n_compared": 3138
+   }
+  },
+  "limit_images": 0
+ },
+ "samples": {
+  "cases": 15,
+  "questions": 55
+ },
+ "weights_format": "safetensors"
+}

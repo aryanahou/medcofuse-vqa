@@ -1,0 +1,5 @@
+# The model weights (2 GB, files of 370-430 MB) are too large for GitHub: get them from the zip linked in README.md
+MedCoFuse-VQA/models/v7_1/weights/
+__pycache__/
+*.pyc
+.venv/

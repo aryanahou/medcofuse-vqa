@@ -1,0 +1,16 @@
+# Web app (server.py). If a checkpoint fails to load because of a library version, install the exact versions the
+# model was built with instead: pip install -r deploy/torch.txt -r deploy/requirements.txt
+torch>=2.1
+torchvision>=0.16
+timm>=0.9.12
+transformers>=4.38
+safetensors
+numpy
+pillow>=9.1
+
+# Optional: DICOM uploads
+# pydicom>=2.4
+
+# Only for tools/build_bundle.py and tools/publish.py (Colab has them or installs them in colab_launch.ipynb)
+# datasets
+# huggingface_hub
