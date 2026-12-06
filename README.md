@@ -92,16 +92,16 @@ warns that it can't scan large files for viruses. Unzip what you downloaded, cre
 `MedCoFuse-VQA/models/v7_1/weights` if it doesn't exist, and move the five `.safetensors` files into it. Move the
 files themselves into the folder.
 
-**Check the result.** `MedCoFuse-VQA/models/v7_1/weights/` must contain exactly these five files, with these sizes
+**Check the result.** `MedCoFuse-VQA/models/v7_1/weights/` must contain exactly these five files, around these sizes
 (`ls -l` on Mac/Linux, `dir` on Windows, or File Explorer's *Properties*):
 
-| File | Size (bytes) |
+| File | Size (kB) |
 |---|---|
-| `convnext_small_bda11463_epoch10.safetensors` | 433,796,306 |
-| `convnext_small_bda11463_epoch12.safetensors` | 433,796,306 |
-| `rad_standard_convnext_small_cc83647f_epoch18.safetensors` | 434,042,194 |
-| `rad_standard_tf_efficientnetv2_s_932b1137_epoch18.safetensors` | 374,196,338 |
-| `tf_efficientnetv2_s_92eff31f_epoch11.safetensors` | 373,950,450 |
+| `convnext_small_bda11463_epoch10.safetensors` | 423,630 |
+| `convnext_small_bda11463_epoch12.safetensors` | 423,630 |
+| `rad_standard_convnext_small_cc83647f_epoch18.safetensors` | 423,870 |
+| `rad_standard_tf_efficientnetv2_s_932b1137_epoch18.safetensors` | 365,427 |
+| `tf_efficientnetv2_s_92eff31f_epoch11.safetensors` | 365,186 |
 
 A file that is only a few KB is a Google error page rather than the weights (Drive limits how often a file can be
 downloaded per day): delete it and try again.
@@ -166,10 +166,11 @@ PyTorch or model needed.
 ## Using
 
 1. **Open a sample case.** In the left column, click on any of the demo cases. The image appears in the
-   viewer, and the *Image type* switches to the type it belongs to. The cases are named by benchmark (for example *SLAKE example 4*, *PathVQA example 2*) and come from each benchmark's test set.
-2. **Ask a verified question.** Under the question box, click any of the suggested questions that came from the benchmark's test set.
-   After a few seconds the answer panel shows its answer with a confidence ring. The app doesn't show the benchmark's
-   reference answers; `MedCoFuse-VQA/models/v7_1/SAMPLES.md` lists them for the original sample cases.
+   viewer, and the *Image type* switches to the type it belongs to. Cases marked unseen are test images with no copy in the training data. Cases labelled in amber, such as *PathVQA case 4*, are test images that also
+   appear in the training set.
+2. **Ask a verified question.** Under the question box, click any of the suggested questions that came from the benchmark's test set; the grey pill on the right is the reference answer.
+   After a few seconds the answer panel shows its answer with a confidence ring. The answer card has a green edge
+   when the answer matches the reference and a red one when it doesn't.
 3. **Read how the answer was formed.** Below the answer:
    - *Yes or no* / *Most likely answers*: the probabilities of the alternatives.
    - *How the answer was formed*: each of the two networks' own answer, confidence and ensemble weight; whether the
