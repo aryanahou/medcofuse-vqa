@@ -135,7 +135,7 @@ Optional settings:
 
 Open the `MedCoFuse-VQA` folder, then:
 
-- **Windows:** Double-click **Start on Windows.bat**. If nothing happens or Windows blocks it (Smart App Control), right-click an empty spot in the folder, choose Open in Terminal, and type py launch.py. Or, install Git for Windows and run the Shell script instead. 
+- **Windows:** Double-click **Start on Windows.bat**. If nothing happens or Windows blocks it (Smart App Control), right-click an empty spot in the folder, choose Open in Terminal, and type python launch.py. Or, install Git for Windows and run the Shell script instead. 
 - **Mac:** double-click **`Start on Mac.command`**. If macOS says it can't be opened, right-click it, choose *Open*,
   then *Open*.
 - **Linux or cs50.dev:** in a terminal, from this folder, type
