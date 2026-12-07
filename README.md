@@ -25,7 +25,7 @@ Test-set accuracy of the model inside the app:
 
 ## Video
 
-**Video:** <PASTE YOUR VIDEO URL HERE>
+**Video:** (https://youtu.be/dxVg4wL69dI)
 
 ## What is in this folder
 
